@@ -1,0 +1,6 @@
+# generated mocks for this repo; mockgen is pinned in go.mod as a tool.
+mocks . :: go tool mockgen -write_package_comment=false -destination mocks/lay.go -package mocks github.com/slayer-engine/ninjafilm/lay Lay
+mocks . :: go tool mockgen -write_package_comment=false -destination mocks/shelf.go -package mocks github.com/slayer-engine/ninjafilm/roll Shelf
+mocks . :: go tool mockgen -write_package_comment=false -destination mocks/projection.go -package mocks github.com/slayer-engine/ninjafilm/film Projection
+mocks . :: go tool mockgen -write_package_comment=false -destination mocks/emitter.go -package mocks github.com/slayer-engine/ninjafilm/film Emitter
+mocks . :: go tool mockgen -write_package_comment=false -destination mocks/beamer.go -package mocks github.com/slayer-engine/ninjafilm/film Beamer

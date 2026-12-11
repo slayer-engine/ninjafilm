@@ -1,0 +1,52 @@
+fingerprint 2
+commit 3fc3d48509044594b496ed3afca8d0576d4de5dc
+tree bb397be6636c45798e60ff099ace663539c67acd
+dirty false
+package . code 24 tests 641 statements 3 covered 3 coverage 100.0 declared 15 packages-passed 1
+package camera code 308 tests 789 statements 102 covered 102 coverage 100.0 declared 29 packages-passed 1
+package colour code 773 tests 2816 statements 241 covered 240 coverage 99.6 declared 95 packages-passed 1
+package crystal code 87 tests 716 statements 14 covered 14 coverage 100.0 declared 24 packages-passed 1
+package curve code 60 tests 586 statements 8 covered 8 coverage 100.0 declared 19 packages-passed 1
+package data code 154 tests 302 statements 46 covered 46 coverage 100.0 declared 8 packages-passed 1
+package emit code 754 tests 1189 statements 178 covered 171 coverage 96.1 declared 55 packages-passed 1
+package film code 764 tests 2041 statements 154 covered 151 coverage 98.1 declared 79 packages-passed 1
+package frame code 95 tests 425 statements 17 covered 17 coverage 100.0 declared 10 packages-passed 1
+package grain code 23 tests 446 statements 1 covered 1 coverage 100.0 declared 12 packages-passed 1
+package hash code 22 tests 592 statements 2 covered 2 coverage 100.0 declared 18 packages-passed 1
+package lay code 146 tests 858 statements 28 covered 28 coverage 100.0 declared 22 packages-passed 1
+package lens code 348 tests 1139 statements 78 covered 72 coverage 92.3 declared 33 packages-passed 1
+package lights code 101 tests 453 statements 20 covered 20 coverage 100.0 declared 11 packages-passed 1
+package maths code 217 tests 695 statements 27 covered 27 coverage 100.0 declared 24 packages-passed 1
+package mocks code 324 tests 348 statements 74 covered 68 coverage 91.9 declared 10 packages-passed 1
+package number code 32 tests 433 statements 3 covered 3 coverage 100.0 declared 16 packages-passed 1
+package record code 105 tests 771 statements 16 covered 16 coverage 100.0 declared 21 packages-passed 1
+package roll code 254 tests 1007 statements 76 covered 76 coverage 100.0 declared 18 packages-passed 1
+package sensor code 148 tests 359 statements 31 covered 31 coverage 100.0 declared 5 packages-passed 1
+package shelf code 239 tests 489 statements 104 covered 104 coverage 100.0 declared 6 packages-passed 1
+package span code 121 tests 515 statements 23 covered 23 coverage 100.0 declared 17 packages-passed 1
+total code 5099 tests 17610 statements 1246 covered 1223 coverage 98.2 declared 547 packages-passed 22 packages 22
+sha256 24a03b2269d03ed97ab02e63d43b70b1c5c0c7dc860140147c1c90c16733355b
+
+unhashed
+timing . 0.249s
+timing camera 0.168s
+timing colour 0.547s
+timing crystal 0.680s
+timing curve 0.186s
+timing data 0.182s
+timing emit 0.181s
+timing film 0.223s
+timing frame 0.201s
+timing grain 0.532s
+timing hash 0.196s
+timing lay 0.363s
+timing lens 0.244s
+timing lights 0.551s
+timing maths 0.228s
+timing mocks 0.161s
+timing number 0.178s
+timing record 0.194s
+timing roll 0.266s
+timing sensor 0.195s
+timing shelf 0.243s
+timing span 0.194s
