@@ -2,7 +2,7 @@
 // same seed, site, and frame produce the same draw, so development can be
 // reproduced exactly.
 //
-// The hash itself is slayer's one hash, in maths/noise: a site of a frame
+// The hash itself is Scrith's hash, in maths/noise: a site of a frame
 // is three indices, and this package only says so in the film's words. Its
 // tests hold that hash to the film's recorded numbers.
 package hash

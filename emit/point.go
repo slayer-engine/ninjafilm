@@ -1,10 +1,7 @@
-// Package emit describes light sources independently of visible surfaces,
-// including stellar light, polar beams, and jets. See doc/emitters.md for the
-// design and the distinction between emitter kinds.
-//
-// Emitter state is data that can be uploaded to the GPU. Evaluated at a given
-// time, it also supplies a thing.Lamp for the CPU tracer, which provides the
-// reference image for GPU checks.
+// Package emit describes light sources independently of visible surfaces.
+// Point.When evaluates a source at a scene time to produce a Lit that
+// satisfies the Scrith lamp interface. Other sources model parallel light,
+// beams, and finite volumes.
 package emit
 
 import (
@@ -64,8 +61,6 @@ type Lit struct {
 // visible as well as in it: how strong it is there at one unit of
 // distance, and how much of the band lands at a point, before anything
 // in the way takes its share.
-//
-// doc/bands.md says why lamps light in a band here.
 type Banded interface {
 	thing.Lamp
 	In(band maths.Band) float64

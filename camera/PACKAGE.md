@@ -1,4 +1,4 @@
-# camera
+# ninjafilm/camera
 
 rg search terms: camera path, camera move, Timed, Travel, Zoom, NewZoom,
 ease, look target, repeatable camera, elapsed time, hold
@@ -15,5 +15,3 @@ confused with `film`, which holds the camera projections and sensors.
 
 **Start reading at.** `path.go` for `Path`, `Move` and `New`; `zoom.go`
 for `Zoom`.
-
-**Notes.** None.

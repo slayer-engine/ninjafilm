@@ -115,7 +115,7 @@ var shown = []radiation.Range{radiation.Gamma(), radiation.XRay(),
 //
 // Where ranges overlap the first in shown wins. Radio comes before
 // microwave. Microwave is never reached. Infrared comes over the short
-// end of radio. Lamb drew it so, and the order is kept.
+// end of radio.
 func Stands(band maths.Band) maths.Light {
 	for _, span := range shown {
 		if span.Holds(band.Nanometres) {

@@ -1,13 +1,13 @@
 // Package lights computes physical spectral power for lamps, stars, lasers, and
-// other sources, in watts per libtheme band from gamma rays to radio.
+// other sources, in watts per Celestial band from gamma rays to radio.
 //
 // libtheme's visible black-body swatches describe relative colour over the CIE
 // 1931 observer's 360-830 nm range. This package supplies absolute power,
-// including infrared and other radiation outside that range, while libtheme's
+// including infrared and other radiation outside that range, while Celestial's
 // bands.Light retains band boundaries, storage, and spectral operations.
 //
 // Only the physical band-power calculation belongs here. Colour conversion
-// still belongs to libtheme. Its current bands.Light.Swatch implementation
+// still belongs to libtheme. The bands.Light.Swatch conversion
 // samples every whole nanometre, making it impractical for a black body with
 // power in radio bands billions of nanometres wide.
 package lights

@@ -271,8 +271,8 @@ func TestTheMosaicIsDimAndKeepsColour(t *testing.T) {
 	}
 }
 
-// doc/filming.md says what exposure puts a white card on the screen's
-// white for each stock. This holds the guide to it.
+// Check that the display exposures listed in doc/filming.md place a
+// white card near display white for each stock.
 func TestTheGuidesExposuresPutAWhiteCardOnWhite(t *testing.T) {
 	text, err := os.ReadFile(exposuresFile)
 	if err != nil {

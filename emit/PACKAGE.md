@@ -1,4 +1,4 @@
-# emit
+# ninjafilm/emit
 
 rg search terms: light source, emitter, point light, polar beam, jet,
 distant light, stellar light, volume emitter, cone, tint, Relative,
@@ -10,8 +10,7 @@ light and jets. Emitter state is data that can be uploaded to the GPU.
 
 Evaluated at a time, it also supplies a `thing.Lamp` for the CPU tracer,
 which is the reference image for GPU checks. `Described` is how the
-manufactory's lights hand over what they are made of. `doc/emitters.md`
-is the design.
+manufactory lights supply their source description.
 
 **Where it sits.** Used by `gpu`, `session`, `session/placement`,
 `manufacture`, `scene/named`, `scene/smoke`, `trace`, `stage` and
@@ -21,5 +20,3 @@ camera projections for the tracer.
 
 **Start reading at.** `source.go` for `NewPoint`; `described.go` for
 `Described`; `beam.go` and `volume.go`.
-
-**Notes.** None.

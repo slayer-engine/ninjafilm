@@ -1,59 +1,35 @@
-# Package layout
+# Package guide
 
-ninjafilm separates film primitives into small packages. Of `lens`,
-`lights`, `maths` and `sensor`, only `lens` is used by the commands.
-`lights` and `sensor` are imported by their own tests alone, and `maths`
-by those two. The remaining packages implement stock loading and
-development.
+[Slayer Engine](https://github.com/slayer-engine) · [ninjafilm](../README.md)
 
-- **`ninjafilm`:** Stock selection through `Stocks` and `Roll`
+Start at the root package for `Stocks` and `Roll`. The packages below
+have separate entry points for working with film, cameras, and light.
 
-- **`roll`:** Loaded stock and frame development through `Print`
+| Package | What it owns |
+| --- | --- |
+| [frame](../frame) | Row-major linear RGB with coverage and depth |
+| [roll](../roll) | Exposure integration, seeded grain, and film transmission |
+| [colour](../colour/README.md) | Display exposure, highlight roll-off, bloom, sRGB, false colour, masks, and optional output grain |
+| [camera](../camera/README.md) | Elapsed-time camera paths and zooms |
+| [film](../film) | Gauges, camera projections, rays, and lamp primitives |
+| [lens](../lens) | Thin-lens geometry and time-integrated exposure, with average coverage and nearest sample depth |
+| [emit](../emit/README.md) | Renderer-facing light source descriptions and evaluation |
+| [lights](../lights) | Radiometric light primitives |
+| [sensor](../sensor) | Light collection and spectral response |
+| [maths](../maths) | Units and radiometric calculations used by light and sensor code |
+| [shelf](../shelf) | Named stock descriptions built from the embedded tables |
+| [data](../data/README.md) | Embedded stock tables, selected parameters, and parsers |
+| [lay](../lay) | Stacked records and mosaic sites |
+| [record](../record) | Sensitivity and development for one photosensitive layer |
+| [span](../span) | Wavelength intervals and RGB-channel membership |
+| [curve](../curve) | Exposure-to-density response |
+| [crystal](../crystal) | Grain counts and statistical variation |
+| [grain](../grain) | Seeded gradient noise for output grain |
+| [hash](../hash) | Seeded randomness for the film model |
+| [number](../number) | Numeric validation and helpers |
+| [mocks](../mocks) | Generated test doubles |
 
-- **`shelf`:** Stock descriptions assembled from `data/*.csv`
-
-- **`lay`:** Stacked records or a mosaic layout
-
-- **`record`:** One photosensitive layer
-
-- **`crystal`:** Grain counts and statistical variation
-
-- **`curve`:** Exposure-to-density response
-
-- **`span`:** Wavelength intervals and RGB-channel membership
-
-- **`hash`:** Reproducible seeded randomness
-
-- **`number`:** Small numeric helpers
-
-- **`data`:** Embedded tables, chosen parameters, and CSV parsing
-
-- **`colour`:** The darkroom: exposure, bloom, roll-off, sRGB, false colour,
-  masks, and grain
-
-- **`grain`:** Seeded gradient noise
-
-- **`film`:** Film gauges, projections, camera rays, and lamps
-
-- **`frame`:** Pixel grids containing linear light, coverage, and depth
-
-- **`lens`:** Thin-lens projection and exposure integration
-
-- **`sensor`:** Light-collecting primitives
-
-- **`lights`:** Spectral power in watts
-
-- **`maths`:** Typed power, temperature, area, and Planck's law
-
-- **`mocks`:** Generated mocks for `Lay`, `Shelf`, `Projection`, `Emitter`,
-  and `Beamer`
-
-
-## Dependencies
-
-The packages use Slayer's maths and the libtheme-css version selected by
-Slayer's `go.mod`; they do not depend on Lamb.
-
-Puzzlemouth reads the chosen parameters in `data/picked-numbers.yml`.
-Each chosen value records its author so it remains distinguishable from
-measured data.
+The module uses Scrith for shared types, including vectors and linear
+light. It pins its own versions of Scrith, libtheme-css, Celestial, and
+Puzzlemouth in [go.mod](../go.mod). Puzzlemouth reads the chosen parameters
+in [picked-numbers.yml](../data/picked-numbers.yml).

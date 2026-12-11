@@ -104,7 +104,6 @@ func (lens Lens) Ray(x, y, width, height int, band maths.Band) maths.Ray {
 // It is not any real one. Corona flew a 610 mm Petzval on 70 mm film
 // from about 120 to 160 km. That was the KH-4B of 1967 to 1972. Its
 // pictures were declassified in 1995. Nothing about it is secret.
-// Nothing in slayer calls it yet.
 //
 //ninja:vow practice slayer's reconnaissance camera makes its lens here
 func Swath(across, above float64) Lens {

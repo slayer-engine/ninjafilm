@@ -2,7 +2,7 @@
 // zero at integer lattice points and interpolate smoothly between them,
 // usually within roughly minus one to one.
 //
-// The noise itself is slayer's one noise, in maths/noise: gradients come
+// The noise itself is Scrith's gradient noise, in maths/noise: gradients come
 // from its hash rather than a fixed permutation table, so each seed defines
 // its own field without mutable state, clock reads, or a shared random
 // generator. This package says it in the print's words, and its tests hold

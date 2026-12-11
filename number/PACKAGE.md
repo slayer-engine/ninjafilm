@@ -4,8 +4,8 @@ rg search terms: finite check, positive check, Finite, Positive, Sum,
 rgb sum, channel sum, number helpers, nan guard
 
 **What it is.** Three small helpers used to validate film numbers:
-`Finite` (a light has no NaN or infinity), `Positive` (an amount is above
-zero) and `Sum` (the total of a light's channels).
+`Finite` (the sum of absolute RGB values is finite), `Positive` (a
+finite amount above zero) and `Sum` (the total of a light's channels).
 
 **Where it sits.** Used by `ninjafilm/crystal`, `curve`, `film`, `lay`,
 `lens`, `record`, `roll` and `take`. It leans on `maths`. Not to be

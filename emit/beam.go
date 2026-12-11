@@ -12,9 +12,6 @@ import (
 // intensity radius; divergence is its geometric half-angle. This ray-optical
 // approximation omits diffraction, interference and atmospheric refraction.
 // A beam has no visible skin: surfaces and participating media scatter it.
-//
-// See doc/model/observatory/guide-stars.md for the model, source and display
-// conventions.
 type Beam struct {
 	point                Lit
 	radius, reach, slope float64

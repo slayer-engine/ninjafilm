@@ -7,8 +7,8 @@ variation
 **What it is.** Photographic grain from crystal size and density.
 Nutting's law gives the expected count of crystals struck; seeded
 variation approximates the fluctuation in that count that makes a
-developed frame grainy. `New(across)` makes a `Crystal`; `Counted` and
-`Chance` turn an expectation and a seeded draw into a count.
+developed frame grainy. `New(across)` makes a `Crystal`; `Chance` supplies a seeded draw. `Counted` applies it to the expected
+grain count.
 
 **Where it sits.** Used by `ninjafilm/lay`, `ninjafilm/record`,
 `ninjafilm/roll` and `ninjafilm/shelf`. It leans on `ninjafilm/hash` for

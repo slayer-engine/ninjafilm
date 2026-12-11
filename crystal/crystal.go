@@ -31,7 +31,7 @@ var errCrystal = errors.New("ninjafilm: a crystal has a finite width " +
 	"above nought")
 
 // Crystal is one developed grain of a stock, by its mean width in
-// micrometres. The grain of a stock comes from this and nothing else.
+// micrometres. Grain variation also depends on density and sampled area.
 type Crystal struct{ across float64 }
 
 // New is a crystal of a width, or why not.

@@ -30,10 +30,9 @@ processes remain here where they identify a citation.
 
 ## What each record sees and blocks: the spans
 
-Lamb's light is three lamps. libtheme puts their hues at 611, 549 and
-464 nanometres, and a span either holds a lamp or does not. So a span's
-ends matter only for which side of those three wavelengths they fall,
-and every figure below has room on both sides.
+The RGB model uses dominant wavelengths of 611, 549, and 464 nanometres
+for its three channels. A record responds to each channel whose dominant
+wavelength falls within its sensitivity span.
 
 - **360 to 495:** used for: soot: silver bromide alone sees no further; from:
   "sensitive up to around 495 nm"; how: found
@@ -168,10 +167,8 @@ the count: 12.7 micrometres.
 
 ## The gauges
 
-`gauges.csv` carries forward Lamb's frame dimensions unchanged, in
-millimetres. They represent published film gauges; this records their
-inheritance rather than a new measurement.
+`gauges.csv` lists frame dimensions in millimetres. Each row includes
+a source field for the table entry.
 
-The inherited grain setting is visual tuning: a clump around 46-47 micrometres
+The gauge grain setting is visual tuning: a clump around 46-47 micrometres
 expressed relative to frame width. It is not a measured stock property.
-Each row's source column records where ninjafilm obtained it.

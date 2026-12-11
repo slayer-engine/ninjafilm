@@ -22,7 +22,7 @@ const (
 	fraction     = 1 << 53   // defined: 2 to the 53, how many numbers a hash's 53 bit fraction holds
 )
 
-// pinnedTable is the table of sites and what lamb's noise gives for them.
+// pinnedTable is the table of sites and what Scrith's noise gives for them.
 const pinnedTable = "testdata/pinned.csv"
 
 // what these tests choose, each picked in picked-numbers.yml
@@ -49,7 +49,7 @@ func drawn(t *rapid.T) (seed uint64, x, y, frame int64) {
 // it.
 func inUnit(got float64) bool { return got >= nothing && got < unity }
 
-// These are what lamb's noise gives for the sites in the table, and what
+// These are what Scrith's noise gives for the sites in the table, and what
 // the hash has always given. They are not right because they are these
 // numbers. Changing a constant or a step of the mix cannot pass unseen.
 func TestThreeHashesAsLambsNoiseDoes(t *testing.T) {

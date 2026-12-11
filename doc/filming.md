@@ -1,160 +1,124 @@
-# Filming with ninjafilm
+# Film a frame
 
-A clean render is only the beginning of a film image. The cameras carried
-into the hills were hand-cranked, their shutters closed for part of each
-frame, and their stocks often insensitive to red.
+[Slayer Engine](https://github.com/slayer-engine) · [ninjafilm](../README.md)
 
-ninjafilm supplies that photographic response. You bring the scene,
-camera, and renderer; a roll integrates glimpses taken during a shutter
-opening and develops them into a frame.
-
-## What you need before you start
-
-- **a world:** Slayer's `scrith/scene/thing` holds the set's things and lamps.
-- **a camera:** Slayer places the eye at each instant the shutter is open.
-- **a renderer:** Slayer's tracer or `gpu` returns a `*frame.Frame` of
-  linear light for that eye and time.
-- **a roll:** ninjafilm loads the chosen stock.
-
-## Half-portrait delivery
-
-A Slayer job can use `film: {preset: half-portrait}` to render a 1080 by
-960 pixel frame, one half of a 1080 by 1920 portrait split top and bottom.
-The frame is 9:8. This sets pixel dimensions; the physical film gauge and
-camera framing remain the choices of the shot. See [job presets](../../job/README.md#film).
-
-## The rendering loop
-
-The camera is slayer's. It hands each glimpse of a frame to the
-renderer, and the glimpses of one frame to the roll:
+Render each shutter sample into a [frame.Frame](../frame/frame.go) with
+linear RGB values. Give the samples to a roll, then apply a display
+exposure to the developed transmission. Here's the whole path with a
+single pixel in place of a renderer.
 
 ```go
-// a roll of a stock. the seed is which roll.
-roll, err := ninjafilm.Roll("ash", 1921)
-if err != nil {
-	return err
+package main
+
+import (
+	"image/png"
+	"log"
+	"os"
+
+	"github.com/slayer-engine/ninjafilm"
+	"github.com/slayer-engine/ninjafilm/colour"
+	"github.com/slayer-engine/ninjafilm/frame"
+)
+
+func main() {
+	stock, err := ninjafilm.Roll("ash", 1921)
+	if err != nil {
+		log.Fatal(err)
+	}
+
+	glimpse := frame.New(1, 1)
+	glimpse.Set(0, 0, frame.NewPixel(0.125, 0.125, 0.125, 1, 2))
+	printed, err := stock.Print(0, []*frame.Frame{glimpse})
+	if err != nil {
+		log.Fatal(err)
+	}
+
+	if err := png.Encode(os.Stdout, colour.Develop(printed, 2)); err != nil {
+		log.Fatal(err)
+	}
 }
-// the roll makes a frame of film of what the renderer gave.
-printed, err := roll.Print(number, glimpses)
 ```
 
-Use a stable frame number to reproduce that frame's grain. The exposure
-section below explains how to rate and display each stock.
+## Shutter samples
 
-## The shelf
+For motion blur, render the moving camera and scene at evenly spaced
+instants inside the shutter opening. Pass the frames for one opening in
+one call to `Print`. It averages RGB with equal weights before applying
+the stock response. Coverage and depth come from the first sample.
 
-`ninjafilm.Stocks()` lists the names. These are the six, in the order
-the hills got them.
+For a time-integrated raw exposure with lens gathering, use
+`lens.Thin.Expose`. It scales light by shutter duration and returns
+mean coverage and nearest depth.
 
-- **`soot`:** one silver record sees blue only. Red and green things print
-  black; a blue sky prints white. Fine grain, cut to super 35.
-- **`ash`:** one silver record sees blue and green. Red prints black: a red
-  sash, blood, a setting sun. The stock of the 1910s; medium grain, super 35.
-- **`smoke`:** one silver record sees everything and prints greys as the eye
-  would rank them. The 1920s; coarse grain, super 35.
-- **`dusk`:** two dye records see red and green, printing in red-orange and
-  blue-green only. It never saw blue: a blue thing prints as a black one
-  does. Coarse grain, super 35.
-- **`pollen`:** three kinds of dyed element lie scattered over one silver
-  record. It sees everything, a third at each element, and prints full
-  colour, dim, with a coloured speckle you can see. Fine grain, full frame.
-- **`lantern`:** three dye records, one under another, see everything. Full
-  colour, the deepest blacks, the least grain. The slide; finest grain,
-  full frame.
+Keep the roll seed and frame number stable to reproduce the grain at
+the same resolution. Change the frame number for each frame in a shot.
 
-A stock is rows in two tables, `data/stocks.csv` and `data/records.csv`.
-a new stock is new rows; no code changes. `data/SOURCES.md` says where
-each number was published, and which were fetched and which recalled.
+Every sample needs the same positive dimensions, one pixel value per
+position, and finite RGB. A single sample works for a still. Check the
+errors from `Roll` and `Print` before using either result.
 
-## Exposure, and the screen
+## Pick a stock
 
-A stock is rated for a middle grey: a surface that gives back an eighth
-of the light of a white one lands on the middle of the stock's curve. If
-your scene's light is in some other unit, the picture is too thin or too
-dense, as it would be with the wrong aperture.
+`ninjafilm.Stocks()` returns the names in shelf order and an error if
+the stock table can't be read.
 
-That grey is libtheme's, halfway up its lightness scale. It is not the
-photographer's grey card, which gives back 18 percent and is half a stop
-lighter. If you light a scene by a grey card, rate the roll half a stop
-under, `roll.Rated(-0.5)`, and the card lands on the middle.
+| Stock | Response | Gauge |
+| --- | --- | --- |
+| `soot` | Blue-sensitive monochrome | Super 35 |
+| `ash` | Blue- and green-sensitive monochrome | Super 35 |
+| `smoke` | Pan-sensitive monochrome | Super 35 |
+| `dusk` | Red/green two-colour response | Super 35 |
+| `pollen` | Three-colour mosaic with visible texture and low transmission | Full frame |
+| `lantern` | Three stacked dye records for colour slides | Full frame |
 
-```go
-roll = roll.Rated(1.5)  // a stop and a half over
-roll = roll.Rated(-2)   // two stops under
-```
+The gauge sets the physical width used for grain. Pixel dimensions come
+from the input frame. At the same gauge, a wider render covers less film
+per pixel and shows more grain.
 
-What `Print` gives back is the light a projector would throw through the
-frame, with a white lamp behind it. It is linear, and it is never more
-than one. It is not bright: film at its clearest still holds some
-density, and `pollen` passes less than a tenth of the light at its best.
+## The same shot on two stocks
 
-Turn the projector up with a `colour.NewTone`. The exposure that puts a
-white card on the screen's white is about 2 for `soot`, `ash` and
-`smoke`, 4 for `dusk` and `lantern`, and 16 for `pollen`.
+The Slayer Stillhouse, rendered with Metal and developed through both
+stocks from the same five linear frames of an 8 mm sideways camera move. The near cask hoops
+soften across the samples while the far windows stay legible. Both
+prints use the stock's default rating and the same display exposure.
 
-A print holds light brighter than that white card: up to `Clearest`,
-where the film has cleared as far as its curves go. Through `dusk` and
-`lantern` at an exposure of 4 that is two and a half times the
-screen's white. Give the tone a shoulder that lands the clearest on
-white, or the screen clips it:
+| `dusk` | `lantern` |
+| --- | --- |
+| ![Two-colour dusk print of the stillhouse aisle](images/stillhouse-dusk.png) | ![Three-colour lantern print of the same aisle](images/stillhouse-lantern.png) |
 
-```go
-top := exposure * roll.Clearest().Luminance()
-screen := colour.NewTone(exposure, knee, top, 0)
-```
+`dusk` prints warm wood rose and cool window light cyan. `lantern` keeps
+more of the amber in the wood and blue in the windows.
 
-`colour.Develop(printed, exposure)` has no knee. It clips each part of
-the light at white by itself, so a flame whose red and green are past
-white and whose blue is not comes out one flat yellow.
+## Adjust exposure and projection
 
-Do not also give the picture the grain of `colour.Grained`. The gauge
-of a roll comes with its grain turned off for that reason.
+Use `stock = stock.Rated(stops)` to change exposure before development.
+Adding one stop doubles the input light, subtracting one stop halves
+it, and each call sets the rating relative to the stock's default.
+The stock curves use a linear middle grey of roughly 0.125, so an
+18 percent grey card needs about half a stop less exposure to land at
+the same point.
 
-## Grain
+- `Print` returns linear transmission under a white projection lamp.
+- Use `colour.Develop` for a hard clamp or `colour.NewTone` for a shoulder.
+  For example, `colour.NewTone(4, 0.75, 4, 0).Develop(printed)` applies
+  4× display exposure, starts highlight compression at 0.75, and maps a
+  post-exposure luminance of 4 to white, with bloom disabled. Tune those
+  settings to the shot.
+- `stock.Clearest()` reports the stock's clear-film transmission and can
+  help set the top as `exposure * stock.Clearest().Luminance()` when that
+  value exceeds one.
 
-You do not set it. It comes from three things:
+A roll already adds film grain. Use output grain from `colour.Grained`
+only when you want that additional effect. The [design guide](design.md)
+covers the model's spectral and sharpness limits.
 
-- The stock's crystals: coarser ones are noisier
-- How wide your picture is: grain is counted over the piece of film one
-  pixel covers, so a 640-wide picture of a frame is far cleaner than a
-  4096-wide one, as a small print is cleaner than an enlargement
-- The density: a dark part of the frame holds more crystals
+## White-card starting points
 
-The picture's width is taken to span the gauge's width. A roll and a
-frame number give the same grain for ever; the next frame's is new.
+For a white card, these display exposures are useful starting points.
+They are the values exercised by the white-card test fixture.
 
-## When it refuses
-
-Check loading and printing errors before using their results. The
-following messages identify the failed condition and expected input.
-
-- **`no stock is called "x"; the shelf holds [...]`:** it means: a name not on
-  the shelf; do: use a name from the list it gives
-
-- **`a roll comes from Roll, and is rated within what a number holds`:** it
-  means: the roll is a zero value, or `Rated` was given something absurd; do:
-  check the error from `Roll`; rate in stops, single digits
-
-- **`a frame is printed from one glimpse or more`:** it means: `Print` was
-  handed no frames; do: render the glimpses first
-
-- **`a glimpse is a frame of one pixel or more, with a light for every
-  pixel`:** it means: a nil or empty frame; do: the renderer failed; check its
-  error
-
-- **`the glimpses of a frame are all one size`:** it means: two renders of
-  different sizes; do: one width and height for the whole reel
-
-- **`a glimpse holds light that is not a number`:** it means: the renderer
-  returned a NaN or an infinity; do: fix the scene; ninjafilm will not hide it
-
-
-## Model limits
-
-- Sharpness: the frame is as sharp as your render
-- Halation, the glow round a bright thing
-- Tinted and toned prints
-- A red-blind stock seeing a little of a broad red, as a real one did:
-  here it sees none
-
-doc/design.md says why, for each.
+| Stock | Display exposure |
+| --- | --- |
+| `soot`, `ash`, `smoke` | 2 |
+| `dusk`, `lantern` | 4 |
+| `pollen` | 16 |

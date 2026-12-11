@@ -1,8 +1,10 @@
 # ninjafilm's design
 
+[Slayer Engine](https://github.com/slayer-engine) · [ninjafilm](../README.md)
+
 A renderer supplies linear light. ninjafilm gives that light the response
 of photographic film: limited spectral sensitivity, a characteristic
-exposure curve, and grain. It uses Slayer's maths and libtheme's colour
+exposure curve, and grain. It uses Scrith's maths and libtheme's colour
 primitives and does not render geometry.
 
 ## Film for the hills
@@ -59,10 +61,6 @@ record's span. Real reflected red light spans many wavelengths, so a stock
 blind above 600 nm might still record some of it. This model records none.
 Spectral-band input would allow the spans to replace that approximation.
 
-An earlier design spread each RGB channel across the spectrum using its
-share of flat white. Tests rejected it: yellow contributed to red, slides
-printed red as brown, and mosaics printed it as yellow.
-
 ## Exposure to density
 
 The Hurter-Driffield curve relates density to logarithmic exposure, with a
@@ -115,27 +113,6 @@ Pixels larger than one mosaic element average the sites they cover.
 Element width and plate transmission derive from two published parameters:
 elements per square inch and the fraction of light transmitted.
 
-## Public API
-
-- **`Stocks()`:** Result: Available stock names; Errors: Unreadable stock
-  tables
-
-- **`Roll(name, seed)`:** Result: Seeded roll at its rating; Errors: Unknown
-  stock or invalid tables
-
-- **`roll.Rated(stops)`:** Result: Adjusted exposure rating; Errors: No
-  immediate error
-
-- **`roll.Gauge()`:** Result: Film gauge for the lens; Errors: None
-
-- **`roll.Print(which, glimpses)`:** Result: Developed frame; Errors: Invalid
-  roll, absent or mismatched frames, empty frames, nonfinite light
-
-
-Obtain a usable roll through `Roll` and check its error. The zero value is
-not a loaded stock. Invalid rating values are reported when the roll is
-used for printing.
-
 ## Model limits
 
 - Toe and shoulder use the logistic shape, not measured stock-specific curves.
@@ -148,12 +125,7 @@ used for printing.
 [Sources](../data/SOURCES.md) distinguishes fetched, search-derived, recalled,
 and chosen values. Those categories should not be treated as equally verified.
 
-## Validation
+## Verification
 
-External tests check functions and use Rapid for properties over ranges.
-The recorded statement-coverage target is 100%.
-
-`game mutants` exercises operators, integer constants, and booleans. A
-surviving mutation needs either a stronger test or an entry in `.mutants`
-explaining why it is equivalent. See [checking.md](checking.md) for limits
-and resource controls.
+The test suite uses reference cases and Rapid property tests.
+See [Developing](checking.md) for the commands to run it.

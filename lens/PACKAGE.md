@@ -11,7 +11,7 @@ ask it for rays, and it integrates exposure over a shutter opening
 distance blur by aperture; all wavelengths are treated alike.
 
 **Where it sits.** Imported by `gpu` (the thin lens is handled apart from
-rays in `exposure.go`), `section` and `session`. It leans on `maths`,
+rays in `expose.go`), `section` and `session`. It leans on `maths`,
 `ninjafilm/film`, `ninjafilm/frame` and `ninjafilm/number`. Not to be
 confused with `film.Lens`, a simpler lens by focal length and gauge.
 

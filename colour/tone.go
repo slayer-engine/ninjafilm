@@ -1,15 +1,9 @@
 // Package colour is the film darkroom: it develops linear light into display
 // colours through exposure, optional bloom, and highlight compression.
 //
-// It is the single definition of slayer's own print: exposure, bloom, the
-// shoulder and its solved scale, the byte encoding, false colour, the
-// gauge's mask and its grain. render/colour keeps its names for its
-// callers and hands each picture here, holding no copy of its own.
-//
-// It is an ordinary package and not an internal one only because
-// render/colour and improv/ must import it, and Go lets an internal
-// package be imported from under ninjafilm alone. It is not a public
-// surface. The sRGB curve under Encode and Decode is libtheme's.
+// Use Develop for a hard clamp or Tone.Develop for optional highlight
+// roll-off and bloom. False-colour layers, image masks, and output grain
+// are also available. Encode and Decode use libtheme's sRGB curve.
 package colour
 
 import (
@@ -59,9 +53,8 @@ var (
 	widest = data.Picked("bloom-widest")
 )
 
-// Develop is the frame as a picture after its light is multiplied by the
-// exposure. It has a hard clamp. Anything brighter than the white of the
-// screen is white. It is Tone with no knee.
+// Develop applies display exposure and clamps each RGB channel before
+// encoding to sRGB. It uses Tone with no shoulder.
 //
 //ninja:vow practice slayer develops its frames here
 func Develop(grid *frame.Frame, exposure float64) *image.RGBA {

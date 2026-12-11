@@ -11,7 +11,7 @@ stock to `roll.Load` (it is the `roll.Shelf`).
 **Where it sits.** Used by `ninjafilm` (`Stocks`, `Roll`). It leans on
 `ninjafilm/crystal`, `curve`, `data`, `film`, `lay`, `record`, `roll` and
 `span`. Not to be confused with `roll`, which loads and develops
-a stock, or the root `shelf/` folder, which holds source data.
+a stock. The source tables live in `data/`.
 
 **Start reading at.** `shelf.go`, the only source file; `data/SOURCES.md`
 for where values come from (not every parameter is measured).
